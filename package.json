@@ -1,0 +1,39 @@
+{
+  "name": "gamebooster",
+  "productName": "GameBooster",
+  "version": "1.0.0",
+  "description": "Otimizador de PC para EA FC 27 e Fortnite (Windows)",
+  "main": "main.js",
+  "author": "João Taveira (torizzon)",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.torizzon.gamebooster",
+    "productName": "GameBooster",
+    "files": [
+      "main.js",
+      "diagnostics.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css"
+    ],
+    "win": {
+      "target": "nsis",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "GameBooster-setup.${ext}"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameBooster</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">⚡</span>
+        <div>
+          <h1>GAME<span>BOOSTER</span></h1>
+          <p>EA FC 27 &amp; Fortnite &mdash; otimização para Windows</p>
+        </div>
+      </div>
+      <span id="admin-badge" class="badge">A VERIFICAR...</span>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-head">
+          <span class="icon">🎮</span>
+          <h2>Prioridade de Jogo</h2>
+        </div>
+        <p>Coloca <code>FC27.exe</code> e <code>FortniteClient-Win64-Shipping.exe</code> em prioridade <b>Alta</b>. Não fecha nenhuma app.</p>
+        <button id="btn-priority" class="btn">Ativar VIP CPU</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="icon">🧹</span>
+          <h2>Limpeza de Lixo</h2>
+        </div>
+        <p>Remove ficheiros temporários. Ficheiros em uso são ignorados.</p>
+        <label class="check"><input type="checkbox" id="chk-usertemp" checked /> <span>%TEMP% (utilizador)</span></label>
+        <label class="check"><input type="checkbox" id="chk-wintemp" checked /> <span>C:\Windows\Temp</span></label>
+        <label class="check"><input type="checkbox" id="chk-prefetch" /> <span>Prefetch <small>(o Windows recria-o; opcional)</small></span></label>
+        <button id="btn-clean" class="btn">Limpar Agora</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="icon">🔋</span>
+          <h2>Boost de Energia</h2>
+        </div>
+        <p>Muda o plano de energia do Windows para <b>Alto Desempenho</b> via <code>powercfg</code>.</p>
+        <button id="btn-power" class="btn">Ativar Alto Desempenho</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="icon">🌐</span>
+          <h2>Otimização de Rede</h2>
+        </div>
+        <p>Limpa a cache DNS e renova o IP. A ligação pode cair uns segundos.</p>
+        <button id="btn-network" class="btn">Reduzir Ping</button>
+      </section>
+    </main>
+
+    <main class="grid grid-3">
+      <section class="card">
+        <div class="card-head">
+          <span class="icon">🔍</span>
+          <h2>Diagnóstico</h2>
+        </div>
+        <p>Analisa RAM, disco, GPU, rede e mostra o que está a ocupar mais memória. Não fecha nada.</p>
+        <button id="btn-diag" class="btn">Analisar PC</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="icon">📈</span>
+          <h2>Gravar sessão</h2>
+        </div>
+        <p>Mede RAM, paginação, GPU, VRAM e ping enquanto jogas, e diz-te o que causou as quedas de FPS e o lag.</p>
+        <label class="check">
+          <span>Duração:</span>
+          <select id="sel-minutes" class="select">
+            <option value="3">3 min</option>
+            <option value="5" selected>5 min</option>
+            <option value="10">10 min</option>
+            <option value="20">20 min</option>
+          </select>
+        </label>
+        <button id="btn-session-start" class="btn">Iniciar gravação</button>
+        <button id="btn-session-stop" class="btn btn-ghost" disabled>Parar e analisar</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="icon">🛠️</span>
+          <h2>Windows para jogos</h2>
+        </div>
+        <p>Liga o Game Mode e desliga o Game DVR e a captura em segundo plano. Totalmente reversível.</p>
+        <button id="btn-tweaks" class="btn">Aplicar</button>
+        <button id="btn-revert" class="btn btn-ghost">Reverter</button>
+      </section>
+    </main>
+
+    <section class="card vram-card">
+      <div class="card-head">
+        <span class="icon">🧠</span>
+        <h2>VRAM por programa</h2>
+      </div>
+      <p>Vê quanta memória da placa gráfica cada programa usa. Podes escolher quais fechar: a app <b>pergunta sempre antes</b>, fecha normalmente e protege o sistema, os jogos, anti-cheat e launchers.</p>
+      <div id="vram-list" class="vram-list" aria-live="polite"></div>
+      <div class="row">
+        <button id="btn-vram" class="btn">Ver VRAM por programa</button>
+        <button id="btn-vram-close" class="btn btn-ghost" disabled>Fechar selecionados...</button>
+      </div>
+    </section>
+
+    <section class="console">
+      <div class="console-head">
+        <span>CONSOLA</span>
+        <button id="btn-clear-log" class="link">limpar</button>
+      </div>
+      <div id="log" class="log" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
