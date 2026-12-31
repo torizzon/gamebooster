@@ -14,8 +14,12 @@ jobs:
           Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/GameBooster-setup.exe" -OutFile s.exe
           Start-Process .\s.exe -ArgumentList '/S','/D=C:\app' -Wait
           Get-ChildItem C:\app\*.exe | Select-Object Name, Length | Out-String | Write-Host
-          Start-Process "C:\app\GameBooster.exe"
+          $env:ELECTRON_ENABLE_LOGGING = '1'
+          $q = Start-Process "C:\app\GameBooster.exe" -ArgumentList '--enable-logging' -PassThru -RedirectStandardError err.txt -RedirectStandardOutput out.txt
           Start-Sleep 20
+          Write-Host "Terminou: $($q.HasExited) codigo $($q.ExitCode)"; Get-Content err.txt, out.txt | Write-Host
+          Get-WinEvent -FilterHashtable @{LogName='Application'; StartTime=(Get-Date).AddMinutes(-2)} -ErrorAction SilentlyContinue | Where-Object { $_.LevelDisplayName -eq 'Error' } | Select-Object -First 3 -ExpandProperty Message | Write-Host
+          Get-ChildItem C:\app\resources | Out-String | Write-Host
           $p = Get-Process -Name GameBooster -ErrorAction SilentlyContinue
           if (-not $p) { throw 'A aplicação não ficou aberta.' }
           $t = ($p | Where-Object { $_.MainWindowTitle } | Select-Object -First 1).MainWindowTitle
