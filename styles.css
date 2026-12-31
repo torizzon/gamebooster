@@ -240,3 +240,6 @@ code {
 @media (max-width: 760px) {
   .grid { grid-template-columns: 1fr; }
 }
+
+.admin { display: flex; align-items: center; gap: 14px; }
+.admin [hidden] { display: none; }

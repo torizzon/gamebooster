@@ -2,7 +2,7 @@
 
 **[Descarregar para Windows](https://github.com/torizzon/gamebooster/releases/latest)** · Projeto de [João Taveira](https://joao-taveira.netlify.app/work/gamebooster)
 
-O Windows pode avisar que não conhece o programa, porque o instalador não tem assinatura paga. Todo o código está nesta página para quem quiser ver o que faz antes de instalar. A aplicação pede permissão de administrador, necessária para limpar pastas do sistema e mudar prioridades.
+O Windows pode avisar que não conhece o programa, porque o instalador não tem assinatura paga. Todo o código está nesta página para quem quiser ver o que faz antes de instalar. A aplicação abre sem permissões especiais. Para limpar pastas do sistema ou mudar a prioridade de alguns jogos, carrega em "Abrir como administrador".
 
 Otimizador de PC (Windows) para EA FC 27 e Fortnite, feito em Electron.
 
@@ -38,7 +38,7 @@ npm start
 npm run dist
 ```
 
-O instalador pede elevação (UAC) automaticamente.
+A aplicação abre sem permissão de administrador. O botão "Abrir como administrador" pede-a quando for preciso.
 
 ## Para resolver quedas de FPS: como usar
 

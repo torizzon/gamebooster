@@ -95,6 +95,8 @@ document.getElementById('btn-session-stop').addEventListener('click', async () =
   }
 });
 
+bind('btn-admin', () => window.gameBooster.elevate(), 'A pedir permissão...');
+
 const vramList = document.getElementById('vram-list');
 const btnVramClose = document.getElementById('btn-vram-close');
 
@@ -165,6 +167,7 @@ document.getElementById('btn-clear-log').addEventListener('click', () => {
     } else {
       adminBadge.textContent = 'SEM ADMIN';
       adminBadge.classList.add('off');
+      document.getElementById('btn-admin').hidden = false;
       log('Sem privilégios de Administrador: Prefetch, Windows\\Temp e alguns jogos podem não ser alterados.', 'warn');
     }
   } catch (err) {

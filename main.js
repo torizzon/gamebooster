@@ -103,6 +103,22 @@ handle('system:status', async () => ({
   admin: await isAdmin(),
 }));
 
+/** Volta a abrir a aplicação com permissão de administrador. O Windows pergunta sempre antes. */
+handle('system:elevate', async () => {
+  if (!app.isPackaged) {
+    return { ok: false, level: 'warn', message: 'Em desenvolvimento, abre o terminal como Administrador e corre npm start.' };
+  }
+  const exe = process.execPath.replace(/'/g, "''");
+  app.releaseSingleInstanceLock();
+  const r = await runPowerShell(`Start-Process -FilePath '${exe}' -Verb RunAs -ErrorAction Stop`, { timeout: 120000 });
+  if (!r.ok) {
+    app.requestSingleInstanceLock();
+    return { ok: false, level: 'warn', message: 'A permissão não foi dada. A aplicação continua aberta sem ela.' };
+  }
+  setTimeout(() => app.quit(), 300);
+  return { ok: true, message: 'A abrir como Administrador...' };
+});
+
 /* ------------------------------------------------------------------ */
 /* 1. Prioridade de jogo (VIP CPU)                                     */
 /* ------------------------------------------------------------------ */

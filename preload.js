@@ -6,6 +6,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 // O renderer NUNCA tem acesso a Node, child_process ou ipcRenderer diretamente.
 contextBridge.exposeInMainWorld('gameBooster', {
   getStatus: () => ipcRenderer.invoke('system:status'),
+  elevate: () => ipcRenderer.invoke('system:elevate'),
   boostPriority: () => ipcRenderer.invoke('boost:priority'),
   cleanJunk: (options) =>
     ipcRenderer.invoke('clean:junk', {
