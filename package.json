@@ -1,7 +1,7 @@
 {
   "name": "gamebooster",
   "productName": "GameBooster",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Otimizador de PC para EA FC 27 e Fortnite (Windows)",
   "main": "main.js",
   "author": "João Taveira (torizzon)",

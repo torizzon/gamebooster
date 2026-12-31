@@ -103,7 +103,7 @@ function buildSnapshotReport(d) {
   // Paging
   const pf = asArray(d.pagefile);
   if (pf.length === 0) {
-    warnings.push('Ficheiro de paginação desativado: com 8 GB isto causa crashes e travões. Ativa a gestão automática do Windows.');
+    warnings.push('Ficheiro de paginação desativado: com pouca RAM isto causa crashes e travões. Ativa a gestão automática do Windows.');
   }
 
   // Disco
@@ -166,6 +166,8 @@ function Ping-Ms($h) {
     if ($r.Status -eq 'Success') { return [int]$r.RoundtripTime } else { return -1 }
   } catch { return -1 }
 }
+# Memória total da placa gráfica principal, para comparar com o que o jogo usa.
+$vt = (Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}\\0*' | ForEach-Object { $_.'HardwareInformation.qwMemorySize' } | Measure-Object -Maximum).Maximum
 $sw = [Diagnostics.Stopwatch]::StartNew()
 while ($sw.Elapsed.TotalSeconds -lt $dur) {
   $t0 = $sw.ElapsedMilliseconds
@@ -185,6 +187,7 @@ while ($sw.Elapsed.TotalSeconds -lt $dur) {
     disk = $dsk
     gpu = $gpu
     vramMB = if ($vram) { [math]::Round($vram / 1MB) } else { $null }
+    vramTotalMB = if ($vt) { [math]::Round($vt / 1MB) } else { $null }
     gw = $pgw
     net = $pnet
   } | ConvertTo-Json -Compress
@@ -215,7 +218,7 @@ function analyzeSession(samples) {
   if (avail) {
     details.push(`RAM livre: mínimo ${f0(avail.min)} MB, média ${f0(avail.avg)} MB`);
     if (avail.min < 800) {
-      problems.push(`RAM esgotada: chegou a ter só ${f0(avail.min)} MB livres. É causa típica de quedas de FPS com 8 GB.`);
+      problems.push(`RAM esgotada: chegou a ter só ${f0(avail.min)} MB livres. É causa típica de quedas de FPS.`);
     }
   }
   if (commit) {
@@ -247,8 +250,10 @@ function analyzeSession(samples) {
   }
   const vram = stats(col('vramMB'));
   if (vram) {
-    details.push(`VRAM: máx ${f0(vram.max)} MB (a tua GTX 1650 Super tem 4096 MB)`);
-    if (vram.max >= 3700) problems.push('VRAM quase cheia (≥3,7 GB): baixa a qualidade das texturas no FC, é causa comum de engasgos.');
+    const total = stats(col('vramTotalMB'));
+    const limit = total && total.max > 0 ? total.max : null;
+    details.push(`VRAM: máx ${f0(vram.max)} MB${limit ? ` de ${f0(limit)} MB` : ''}`);
+    if (limit && vram.max / limit >= 0.9) problems.push('VRAM quase cheia (90% ou mais): baixa a qualidade das texturas no FC, é causa comum de engasgos.');
   }
 
   // Rede
